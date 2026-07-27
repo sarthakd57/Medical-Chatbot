@@ -2,6 +2,8 @@
 
 A medical question-answering chatbot built with Flask, LangChain, Pinecone, and an OpenAI-compatible LLM backend. The app uses retrieval-augmented generation (RAG) so answers are grounded in a medical knowledge base rather than generated freely.
 
+<img width="1282" height="636" alt="Screenshot from 2026-07-27 17-58-25" src="https://github.com/user-attachments/assets/5e8eceba-c970-4a4c-b3cf-1a4a54bc93ed" />
+
 <ins>Prerequisites<ins>
 
 Python 3.10+, Pinecone API key, Krutrim Cloud API key and OpenAI-compatible base URL, internet access for model and embedding downloads.
