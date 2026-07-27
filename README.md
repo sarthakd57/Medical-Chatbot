@@ -1,12 +1,12 @@
-Medical Chatbot
+<ins>Medical Chatbot<ins>
 
 A medical question-answering chatbot built with Flask, LangChain, Pinecone, and an OpenAI-compatible LLM backend. The app uses retrieval-augmented generation (RAG) so answers are grounded in a medical knowledge base rather than generated freely.
 
-Prerequisites
+<ins>Prerequisites<ins>
 
 Python 3.10+, Pinecone API key, Krutrim Cloud API key and OpenAI-compatible base URL, internet access for model and embedding downloads.
 
-Installation
+<ins>Installation<ins>
 
 1. Clone the repository
    ```bash
@@ -44,7 +44,7 @@ Installation
    - Use the OpenAI-compatible base URL provided by Krutim Cloud
    - Set the model name to `openai/gpt-oss-20b`
 
-Usage
+<ins>Usage<ins>
 
 1. Start the application
    ```bash
@@ -55,22 +55,15 @@ Usage
    - Visit `http://localhost:8080`
    - Enter a medical question and receive a response grounded in the retrieved knowledge base
 
-Example queries
+<ins>Example queries<ins>
 
 - What are the symptoms of typhoid fever?
 - How is hypertension treated?
 - What causes heart disease?
 - Explain the symptoms of asthma
 
-Project structure
 
-- `app.py`: Flask app, RAG request handling, and LLM integration
-- `src/helper.py`: PDF loading, text splitting, and embedding setup
-- `src/prompt.py`: System prompt used for medical answers
-- `templates/chat.html`: Chat UI
-- `static/style.css`: Chat interface styling
-
-Notes
+<ins>Notes<ins>
 
 - The app uses Pinecone for vector search and retrieval.
 - If the LLM backend is unavailable, the app falls back to returning retrieved context snippets.
