@@ -8,77 +8,110 @@
 
 body {
     font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fb 0%, #e8eef8 50%, #f9fbff 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 24px;
 }
 
 .wrapper {
-    width: 370px;
+    width: min(100%, 760px);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(90, 106, 131, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(44, 62, 92, 0.12);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
 }
 
 .wrapper .title {
-    background: #007bff;
-    color: white;
-    line-height: 2.5;
-    border-radius: 5px 5px 0 0;
+    padding: 22px 24px 6px;
+    color: #12304d;
     text-align: center;
-    font-size: 20px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.wrapper .subtitle {
+    text-align: center;
+    color: #607088;
+    font-size: 14px;
+    padding: 0 24px 18px;
 }
 
 .wrapper .box {
-    border: 1px solid #efefef;
-    padding: 10px 15px;
-    min-height: 400px;
-    max-height: 400px;
+    border-top: 1px solid rgba(90, 106, 131, 0.12);
+    border-bottom: 1px solid rgba(90, 106, 131, 0.12);
+    padding: 24px;
+    min-height: 440px;
+    max-height: 440px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
 }
 
 .wrapper .box .item {
     display: flex;
-    float: left;
-    margin: 10px 0;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 14px 0;
+    clear: both;
 }
 
 .wrapper .box .item .icon {
-    background: #007bff;
-    color: white;
+    background: linear-gradient(135deg, #2d7ef7 0%, #00b3d6 100%);
+    color: #ffffff;
     width: 40px;
     height: 40px;
     text-align: center;
     line-height: 40px;
     border-radius: 50%;
+    flex: 0 0 auto;
 }
 
 .wrapper .box .item .msg {
-    background: #007bff;
-    color: white;
-    border-radius: 10px;
-    width: 150px;
-    margin-left: 10px;
+    background: #eef4ff;
+    color: #17324d;
+    border-radius: 18px 18px 18px 6px;
+    max-width: min(72%, 520px);
+    box-shadow: 0 8px 24px rgba(46, 74, 120, 0.08);
 }
 
 .wrapper .box .item .msg p {
-    padding: 10px;
+    padding: 12px 14px;
+    line-height: 1.5;
 }
 
 .wrapper .box .item.right {
     float: right;
+    flex-direction: row-reverse;
+    margin-left: auto;
 }
 
 .wrapper .box .item.right .msg {
-    background: #efefef;
-    color: #333;
+    background: #12304d;
+    color: #ffffff;
+    border-radius: 18px 18px 6px 18px;
+}
+
+.wrapper .box .item.right .icon {
+    display: none;
+}
+
+.wrapper .box .item.bot .msg {
+    background: #eef4ff;
+}
+
+.wrapper .box .item.user .msg {
+    background: #12304d;
+    color: #ffffff;
 }
 
 .wrapper .typing-area {
     width: 100%;
-    background: #efefef;
-    height: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
+    padding: 18px 20px 22px;
+    background: #ffffff;
 }
 
 .wrapper .typing-area .input-field {
@@ -88,42 +121,67 @@ body {
 
 .wrapper .typing-area .input-field input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid transparent;
-    border-radius: 3px;
+    padding: 16px 96px 16px 18px;
+    border: 1px solid rgba(90, 106, 131, 0.18);
+    border-radius: 18px;
     outline: none;
-    padding-right: 70px;
     font-family: 'Poppins', sans-serif;
-    transition: 0.3s all ease;
+    transition: 0.2s all ease;
+    background: #f8fbff;
+    color: #17324d;
+    font-size: 15px;
 }
 
 .wrapper .typing-area .input-field input:focus {
-    border-color: #007bff;
+    border-color: #2d7ef7;
+    box-shadow: 0 0 0 4px rgba(45, 126, 247, 0.12);
 }
 
 .wrapper .typing-area .input-field button {
     position: absolute;
     top: 50%;
-    right: 10px;
+    right: 8px;
     transform: translateY(-50%);
-    background: transparent;
-    border: 1px solid #007bff;
-    padding: 5px 10px;
-    border-radius: 3px;
-    color: #007bff;
+    background: linear-gradient(135deg, #2d7ef7 0%, #00b3d6 100%);
+    border: none;
+    padding: 11px 18px;
+    border-radius: 13px;
+    color: #ffffff;
     outline: none;
     cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.3s all ease;
+    transition: 0.2s all ease;
+    font-weight: 600;
 }
 
 .wrapper .typing-area .input-field button:hover {
-    background: #007bff;
-    color: white;
+    transform: translateY(-50%) translateY(-1px);
+    box-shadow: 0 12px 24px rgba(45, 126, 247, 0.24);
 }
 
-.wrapper .typing-area .input-field input:valid ~ button {
-    opacity: 1;
-    pointer-events: auto;
+.wrapper .typing-area .input-field input:invalid ~ button {
+    opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+    }
+
+    .wrapper .title {
+        font-size: 24px;
+    }
+
+    .wrapper .box {
+        min-height: 60vh;
+        max-height: 60vh;
+        padding: 18px;
+    }
+
+    .wrapper .box .item .msg {
+        max-width: 82%;
+    }
+
+    .wrapper .typing-area .input-field input {
+        padding-right: 88px;
+    }
 }

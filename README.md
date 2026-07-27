@@ -1,15 +1,12 @@
-<ins>Medical Chatbot<ins>
+Medical Chatbot
 
-A sophisticated medical question-answering chatbot built with LangChain, OpenAI, and Pinecone. This application uses RAG (Retrieval-Augmented Generation) to provide accurate medical information based on a comprehensive medical knowledge base.
+A medical question-answering chatbot built with Flask, LangChain, Pinecone, and an OpenAI-compatible LLM backend. The app uses retrieval-augmented generation (RAG) so answers are grounded in a medical knowledge base rather than generated freely.
 
+Prerequisites
 
+Python 3.10+, Pinecone API key, Krutrim Cloud API key and OpenAI-compatible base URL, internet access for model and embedding downloads.
 
-<ins>Prerequisites<ins>
-
-Python 3.8+, OpenAI API key, Pinecone API key, Internet connection for model downloads
-
-
-<ins>Installation<ins>
+Installation
 
 1. Clone the repository
    ```bash
@@ -17,95 +14,64 @@ Python 3.8+, OpenAI API key, Pinecone API key, Internet connection for model dow
    cd Medical-Chatbot
    ```
 
-2. Install dependencies
+2. Create and activate a virtual environment
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install dependencies
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Set up environment variables
-   Create a `.env` file in the root directory:
+4. Set up environment variables
+   Create a `.env` file in the project root:
    ```env
    PINECONE_API_KEY=your_pinecone_api_key
-   OPENAI_API_KEY=your_openai_api_key
+   KRUTIM_API_KEY=your_krutim_api_key
+   KRUTIM_BASE_URL=your_krutim_openai_compatible_base_url
+   KRUTIM_MODEL=openai/gpt-oss-20b
    ```
 
-4. Set up Pinecone
-   - Create a Pinecone account at [pinecone.io](https://pinecone.io)
-   - Create an index named "medicalbot"
-   - Copy your API key to the `.env` file
+5. Set up Pinecone
+   - Create a Pinecone account at pinecone.io
+   - Create an index named `medicalbot`
+   - Add your API key to `.env`
 
-5. Set up OpenAI
-   - Create an OpenAI account at [openai.com](https://openai.com)
-   - Generate an API key
-   - Add it to the `.env` file
+6. Set up Krutrim Cloud
+   - Create a Krutim Cloud account and generate an API key
+   - Use the OpenAI-compatible base URL provided by Krutim Cloud
+   - Set the model name to `openai/gpt-oss-20b`
 
-<ins>Usage<ins>
+Usage
 
-1. **Start the application**
+1. Start the application
    ```bash
    python app.py
    ```
 
-2. Access the chatbot
-   - Open your browser and go to `http://localhost:8080`
-   - Start asking medical questions!
+2. Open the chatbot
+   - Visit `http://localhost:8080`
+   - Enter a medical question and receive a response grounded in the retrieved knowledge base
 
-3. Example queries
-   - "What are the symptoms of diabetes?"
-   - "How is hypertension treated?"
-   - "What causes heart disease?"
-   - "Explain the symptoms of asthma"
+Example queries
 
+- What are the symptoms of typhoid fever?
+- How is hypertension treated?
+- What causes heart disease?
+- Explain the symptoms of asthma
 
+Project structure
 
-<ins>Customization<ins>
-You can modify the following files to customize the chatbot:
+- `app.py`: Flask app, RAG request handling, and LLM integration
+- `src/helper.py`: PDF loading, text splitting, and embedding setup
+- `src/prompt.py`: System prompt used for medical answers
+- `templates/chat.html`: Chat UI
+- `static/style.css`: Chat interface styling
 
-- `src/prompt.py`: Change the system prompt for different response styles
-- `app.py`: Adjust model parameters (temperature, max_tokens)
-- `src/helper.py`: Modify chunk size and overlap for document processing
-- `static/style.css`: Customize the chat interface appearance
+Notes
 
-<ins>Knowledge Base<ins>
-
-The chatbot uses the **Gale Encyclopedia of Medicine** as its knowledge base, which contains comprehensive information about:
-- Medical conditions and diseases
-- Treatment options and procedures
-- Symptoms and diagnosis
-- Medications and their effects
-- Medical terminology and definitions
-
-
-
-<ins>Troubleshooting<ins>
-
-Common Issues
-
-1. Import Errors
-   ```bash
-   pip install --upgrade sentence-transformers huggingface_hub
-   ```
-
-2. API Key Issues
-   - Ensure your `.env` file is in the root directory
-   - Verify API keys are correct and have sufficient credits
-
-3. Pinecone Index Issues
-   - Make sure the index name is "medicalbot"
-   - Ensure the index is properly configured
-
-4. Memory Issues
-   - The PDF file is large (56MB), ensure sufficient RAM
-   - Consider reducing chunk size in `src/helper.py`
-
-
-
-<ins>Disclaimer<ins>
-
-This chatbot is for educational and informational purposes only. It should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare professionals for medical concerns.
-
-
-
-<ins>Note<ins>
-
-This is a research project and should not be used in production without proper medical validation and compliance with healthcare regulations.
+- The app uses Pinecone for vector search and retrieval.
+- If the LLM backend is unavailable, the app falls back to returning retrieved context snippets.
+- This project is for educational and informational purposes only and is not a substitute for professional medical advice.

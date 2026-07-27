@@ -5,35 +5,103 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
-    <link rel="stylesheet" href="style.css">
-    <title>Chatbot - Brave Coder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Medical Chatbot</title>
 </head>
 <body>
     <div class="wrapper">
-        <div class="title">Simple Chatbot</div>
-        <div class="box">
-            <div class="item">
+        <div class="title">Medical Chatbot</div>
+        <div class="subtitle">Ask a medical question and get a grounded answer from the knowledge base.</div>
+        <div class="box" id="chat-box">
+            <div class="item bot">
                 <div class="icon">
-                    <i class="fa fa-user"></i>
+                    <i class="fa fa-user-md"></i>
                 </div>
                 <div class="msg">
-                    <p>Hello everyone, How are you?</p>
-                </div>
-            </div>
-            <br clear="both">
-            <div class="item right">
-                <div class="msg">
-                    <p>Nice</p>
+                    <p>Hello. Ask me a medical question.</p>
                 </div>
             </div>
         </div>
-        
-        <div class="typing-area">
+
+        <form class="typing-area" id="chat-form">
             <div class="input-field">
-                <input type="text" placeholder="Type your message" required>
-                <button>Send</button>
+                <input type="text" id="message-input" name="msg" placeholder="Type your message" autocomplete="off" required>
+                <button type="submit">Send</button>
             </div>
-        </div>
+        </form>
     </div>
+
+    <script>
+        const chatBox = document.getElementById("chat-box");
+        const chatForm = document.getElementById("chat-form");
+        const messageInput = document.getElementById("message-input");
+
+        function addMessage(text, type) {
+            const item = document.createElement("div");
+            item.className = `item ${type}`;
+
+            if (type === "bot") {
+                const icon = document.createElement("div");
+                icon.className = "icon";
+                icon.innerHTML = '<i class="fa fa-user-md"></i>';
+                item.appendChild(icon);
+            }
+
+            const msg = document.createElement("div");
+            msg.className = "msg";
+            const paragraph = document.createElement("p");
+            paragraph.textContent = text;
+            msg.appendChild(paragraph);
+            item.appendChild(msg);
+            chatBox.appendChild(item);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const text = messageInput.value.trim();
+            if (!text) {
+                return;
+            }
+
+            addMessage(text, "user");
+            messageInput.value = "";
+            messageInput.focus();
+
+            const loadingId = `loading-${Date.now()}`;
+            const loading = document.createElement("div");
+            loading.className = "item bot loading";
+            loading.id = loadingId;
+            const icon = document.createElement("div");
+            icon.className = "icon";
+            icon.innerHTML = '<i class="fa fa-user-md"></i>';
+            const msg = document.createElement("div");
+            msg.className = "msg";
+            const paragraph = document.createElement("p");
+            paragraph.textContent = "Thinking...";
+            msg.appendChild(paragraph);
+            loading.appendChild(icon);
+            loading.appendChild(msg);
+            chatBox.appendChild(loading);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await fetch("/get", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: new URLSearchParams({ msg: text })
+                });
+
+                const data = await response.json();
+                document.getElementById(loadingId)?.remove();
+                addMessage(data.answer || "No response returned.", "bot");
+            } catch (error) {
+                document.getElementById(loadingId)?.remove();
+                addMessage("Unable to reach the chatbot server.", "bot");
+            }
+        });
+    </script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+README.md
 setup.py
 gen_ai_project.egg-info/PKG-INFO
 gen_ai_project.egg-info/SOURCES.txt
