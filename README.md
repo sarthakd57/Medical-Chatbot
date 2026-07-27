@@ -5,6 +5,7 @@ A sophisticated medical question-answering chatbot built with LangChain, OpenAI,
 
 
 <ins>Prerequisites<ins>
+
 Python 3.8+, OpenAI API key, Pinecone API key, Internet connection for model downloads
 
 
